@@ -1,6 +1,9 @@
 name: Runner Test
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -14,9 +17,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Host Name
-        run: hostname
 
       - name: Java Version
         run: java -version
