@@ -21,8 +21,12 @@ jobs:
       - name: Java Version
         run: java -version
 
-      - name: Maven Version
-        run: mvn -version
+      - name: Maven Wrapper Version
+        shell: cmd
+        run: |
+          mvnw.cmd -version
 
       - name: Build Project
-        run: mvn clean package -DskipTests
+        shell: cmd
+        run: |
+          mvnw.cmd clean package -DskipTests
