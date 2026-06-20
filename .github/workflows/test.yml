@@ -30,3 +30,17 @@ jobs:
         shell: cmd
         run: |
           call .\mvnw.cmd clean package -DskipTests --batch-mode
+
+      - name: Build
+        run: call .\mvnw.cmd clean package -DskipTests
+
+      - name: Deploy Gateway
+        shell: powershell
+        run: |
+          powershell -ExecutionPolicy Bypass `
+            -File C:\CICDScripts\deploy-service.ps1 `
+            -ServiceName GatewayService `
+            -JarPath C:\Microservices\Gateway `
+            -NewJar "${{ github.workspace }}\target\gatewayService-0.0.1-SNAPSHOT.jar" `
+            
+            -HealthUrl "https://localhost:8082/actuator/health"
