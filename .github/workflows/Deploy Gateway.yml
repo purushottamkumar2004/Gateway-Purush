@@ -1,4 +1,4 @@
-name: Runner Test
+name: Deploy Gateway
 
 on:
   push:
@@ -7,11 +7,17 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+  deploy:
     runs-on: self-hosted
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Generate Version
+        shell: powershell
+        run: |
+          echo "VERSION=${{ github.sha }}" >> $env:GITHUB_ENV
+          echo "SHORT_VERSION=${{ github.sha }}" >> $env:GITHUB_ENV
 
       - uses: actions/setup-java@v4
         with:
@@ -40,6 +46,11 @@ jobs:
         shell: cmd
         run: |
           whoami
+
+      - name: Show Version
+        shell: powershell
+        run: |
+          Write-Host "Deploying Version: $env:VERSION"
 
       - name: Deploy Gateway
         shell: powershell
