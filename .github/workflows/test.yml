@@ -31,6 +31,11 @@ jobs:
         run: |
           call .\mvnw.cmd clean package -DskipTests --batch-mode
 
+      - name: Verify JAR
+        shell: powershell
+        run: |
+          Get-ChildItem "${{ github.workspace }}\target"
+
       - name: Deploy Gateway
         shell: powershell
         run: |
