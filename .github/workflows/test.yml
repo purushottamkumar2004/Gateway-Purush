@@ -36,6 +36,11 @@ jobs:
         run: |
           Get-ChildItem "${{ github.workspace }}\target"
 
+      - name: Check Runner User
+        shell: cmd
+        run: |
+          whoami
+
       - name: Deploy Gateway
         shell: powershell
         run: |
