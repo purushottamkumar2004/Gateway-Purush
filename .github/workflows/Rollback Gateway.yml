@@ -1,0 +1,21 @@
+name: Rollback Gateway
+
+on:
+  workflow_dispatch:
+    inputs:
+      backupFile:
+        description: 'Backup Jar Name'
+        required: true
+
+jobs:
+  rollback:
+    runs-on: self-hosted
+
+    steps:
+      - name: Rollback Service
+        shell: powershell
+        run: |
+          powershell.exe -ExecutionPolicy Bypass `
+          -File C:\CICDScripts\rollback-service.ps1 `
+          -ServiceName "GatewayService" `
+          -BackupFile "${{ github.event.inputs.backupFile }}"
