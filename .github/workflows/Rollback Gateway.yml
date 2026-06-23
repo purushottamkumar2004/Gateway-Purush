@@ -9,13 +9,18 @@ on:
 
 jobs:
   rollback:
-    runs-on: self-hosted
+    runs-on:
+      - self-hosted
+      - Windows
+      - X64
 
     steps:
-      - name: Rollback Service
+      - name: Rollback Gateway
         shell: powershell
         run: |
           powershell.exe -ExecutionPolicy Bypass `
           -File C:\CICDScripts\rollback-service.ps1 `
           -ServiceName "GatewayService" `
+          -ServiceFolder "C:\Microservices\Gateway" `
+          -JarName "gatewayService-0.0.1-SNAPSHOT.jar" `
           -BackupFile "${{ github.event.inputs.backupFile }}"
