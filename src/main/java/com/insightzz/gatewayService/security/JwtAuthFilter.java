@@ -3,6 +3,7 @@ package com.insightzz.gatewayService.security;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFactory;
@@ -11,7 +12,9 @@ import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Base64;
+import java.util.Set;
 
+@Slf4j
 @Component
 public class JwtAuthFilter extends AbstractGatewayFilterFactory<Object> {
 
@@ -30,7 +33,34 @@ public class JwtAuthFilter extends AbstractGatewayFilterFactory<Object> {
 
         return (exchange, chain) -> {
             System.out.println("JWT FILTER HIT");
+            String path = exchange.getRequest().getURI().getPath();
 
+            if (
+                    path.matches("^/api/bowser/[^/]+/uptime-sync$")
+                            || path.matches("^/api/bowser/data-sync$")
+                            || path.matches("^/api/bowser/sync-feedback$")
+                            || path.matches("^/api/conveyor/[^/]+/data-sync$")
+
+                            || path.matches("^/api/conveyor/conveyor-syncTrueDefectRecords$")
+                            || path.matches("^/api/conveyor/syncDefectCriteriaMaster$")
+
+                            || path.matches("^/api/conveyor/markDefectCriteriaSynced$")
+
+                            || path.matches("^/api/boulder/[^/]+/defect-criteria-sync$")
+                            || path.matches("^/api/boulder/mark-synced/\\d+$")
+
+                            || path.matches("^/api/conveyor/[^/]+/image-sync$")
+                            || path.matches("^/api/conveyor/[^/]+/uptime-sync$")
+                            || path.matches("^/api/boulder/[^/]+/data-sync$")
+                            || path.matches("^/api/boulder/[^/]+/image-sync$")
+                            || path.matches("^/api/boulder/[^/]+/uptime-sync$")
+                            || path.matches("^/api/wagon/[^/]+/.*sync.*$")
+                            || path.matches("^/api/dpc/[^/]+/.*sync.*$")
+                            || path.matches("^/api/limestone/[^/]+/.*sync.*$")
+                            || path.matches("^/api/limestone/[^/]+/sync-uptime$")
+            ) {
+                return chain.filter(exchange);
+            }
             String authHeader = exchange
                     .getRequest()
                     .getHeaders()
@@ -75,7 +105,7 @@ public class JwtAuthFilter extends AbstractGatewayFilterFactory<Object> {
                 );
 
             } catch (Exception e) {
-                System.out.println("JWT ERROR: " + e.getMessage());
+                log.error("JWT ERROR: " + e.getMessage());
                 exchange.getResponse()
                         .setStatusCode(HttpStatus.UNAUTHORIZED);
 
