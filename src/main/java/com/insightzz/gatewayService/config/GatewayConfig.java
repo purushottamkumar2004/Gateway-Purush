@@ -54,6 +54,12 @@ public class GatewayConfig {
                                         f.filter(jwtFilter.apply(new Object())))
                                 .uri("http://localhost:8090"))
 
+                .route("alert-service",
+                        r -> r.path("/api/alerts/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8091"))
+
                 .build();
     }
 }
