@@ -36,7 +36,9 @@ public class JwtAuthFilter extends AbstractGatewayFilterFactory<Object> {
             String path = exchange.getRequest().getURI().getPath();
 
             if (
-                    path.matches("^/api/bowser/[^/]+/uptime-sync$")
+                            path.matches("^/api/alerts/.*$")
+                            || path.matches("^/api/bowser/[^/]+/uptime-sync$")
+                            || path.matches("^/api/alerts/internal/.*$")
                             || path.matches("^/api/bowser/data-sync$")
                             || path.matches("^/api/bowser/sync-feedback$")
                             || path.matches("^/api/conveyor/[^/]+/data-sync$")
