@@ -37,6 +37,7 @@ public class JwtAuthFilter extends AbstractGatewayFilterFactory<Object> {
 
             if (
                             path.matches("^/api/alerts/.*$")
+
                             || path.matches("^/api/bowser/[^/]+/uptime-sync$")
                             || path.matches("^/api/alerts/internal/.*$")
                             || path.matches("^/api/bowser/data-sync$")
@@ -53,6 +54,7 @@ public class JwtAuthFilter extends AbstractGatewayFilterFactory<Object> {
 
                             || path.matches("^/api/conveyor/[^/]+/image-sync$")
                             || path.matches("^/api/conveyor/[^/]+/uptime-sync$")
+                            || path.matches("^/api/conveyor/[^/]+/syncAlertDataConveyorOneTableHandler$")
                             || path.matches("^/api/boulder/[^/]+/data-sync$")
                             || path.matches("^/api/boulder/[^/]+/image-sync$")
                             || path.matches("^/api/boulder/[^/]+/uptime-sync$")
