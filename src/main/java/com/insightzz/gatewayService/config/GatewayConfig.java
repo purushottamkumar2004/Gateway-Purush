@@ -66,6 +66,7 @@ public class GatewayConfig {
                                         f.filter(jwtFilter.apply(new Object())))
                                 .uri("http://localhost:8092"))
 
+
                 .build();
     }
 }
