@@ -66,7 +66,11 @@ public class GatewayConfig {
                                         f.filter(jwtFilter.apply(new Object())))
                                 .uri("http://localhost:8092"))
 
-
+                .route("coal-sampling-service",
+                        r -> r.path("/api/coalsampling/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8093"))
                 .build();
     }
 }
