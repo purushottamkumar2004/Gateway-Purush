@@ -37,7 +37,8 @@ public class JwtAuthFilter extends AbstractGatewayFilterFactory<Object> {
 
             if (
                             path.matches("^/api/alerts/.*$")
-                            || path.matches("^/api/coalsampling/.*$")
+                            || path.matches("^/api/coalsampling/data-sync$")
+                            || path.matches("^/api/coalsampling/[^/]+/uptime-sync$")
                             || path.matches("^/api/bowser/[^/]+/uptime-sync$")
                             || path.matches("^/api/alerts/internal/.*$")
                             || path.matches("^/api/bowser/data-sync$")
