@@ -72,16 +72,15 @@ public class GatewayConfig {
                                         f.filter(jwtFilter.apply(new Object())))
                                 .uri("http://localhost:8093"))
 
-                .route("dcc-service",
-                        r -> r.path("/api/dcc/**")
-                                .filters(f ->
-                                        f.filter(jwtFilter.apply(new Object())))
+                // Public: login and refresh, no JWT filter, defined FIRST
+                .route("dcc-auth-service",
+                        r -> r.path("/api/dcc/auth/**")
                                 .uri("http://localhost:8096"))
 
+// Protected: everything else under /api/dcc
                 .route("dcc-service",
-                        r -> r.path("/api/dcc/auth/**")
-                                .filters(f ->
-                                        f.filter(jwtFilter.apply(new Object())))
+                        r -> r.path("/api/dcc/**")
+                                .filters(f -> f.filter(jwtFilter.apply(new Object())))
                                 .uri("http://localhost:8096"))
                 .build();
     }
