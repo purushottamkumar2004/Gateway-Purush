@@ -71,6 +71,18 @@ public class GatewayConfig {
                                 .filters(f ->
                                         f.filter(jwtFilter.apply(new Object())))
                                 .uri("http://localhost:8093"))
+
+                .route("dcc-service",
+                        r -> r.path("/api/dcc/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8096"))
+
+                .route("dcc-service",
+                        r -> r.path("/api/auth/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8096"))
                 .build();
     }
 }
