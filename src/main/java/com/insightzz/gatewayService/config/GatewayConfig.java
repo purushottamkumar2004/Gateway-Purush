@@ -66,6 +66,12 @@ public class GatewayConfig {
                                         f.filter(jwtFilter.apply(new Object())))
                                 .uri("http://localhost:8092"))
 
+                // Meta WhatsApp webhook -> new alertService (8097). Public: Meta sends no JWT; the alertService
+                // checks Meta's X-Hub-Signature-256 itself. Body and headers are passed through unchanged.
+                .route("whatsapp-webhook",
+                        r -> r.path("/whatsapp/**")
+                                .uri("http://localhost:8097"))
+
                 .route("coal-sampling-service",
                         r -> r.path("/api/coalsampling/**")
                                 .filters(f ->
