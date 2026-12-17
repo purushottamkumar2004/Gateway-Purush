@@ -1,0 +1,59 @@
+package com.insightzz.gatewayService.config;
+
+import com.insightzz.gatewayService.security.JwtAuthFilter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.cloud.gateway.route.RouteLocator;
+import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@RequiredArgsConstructor
+public class GatewayConfig {
+
+    private final JwtAuthFilter jwtFilter;
+
+    @Bean
+    public RouteLocator routes(RouteLocatorBuilder builder) {
+
+        return builder.routes()
+
+                .route("boulder-service",
+                        r -> r.path("/api/boulder/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8083"))
+
+                .route("wagon-service",
+                        r -> r.path("/api/wagon/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8084"))
+
+                .route("dpc-service",
+                        r -> r.path("/api/dpc/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8085"))
+
+                .route("conveyor-service",
+                        r -> r.path("/api/conveyor/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8086"))
+
+                .route("limestone-service",
+                        r -> r.path("/api/limestone/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8089"))
+
+                .route("bowser-service",
+                        r -> r.path("/api/bowser/**")
+                                .filters(f ->
+                                        f.filter(jwtFilter.apply(new Object())))
+                                .uri("http://localhost:8090"))
+
+                .build();
+    }
+}
